@@ -10,6 +10,9 @@
     "format": "biome format --write"
   },
   "dependencies": {
+    "dotenv": "^18.0.10",
+    "knex": "^3.3.0",
+    "mysql2": "^3.26.6",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
