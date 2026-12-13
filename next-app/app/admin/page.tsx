@@ -17,6 +17,7 @@ type ComplaintRecord = {
   catagory: string;
   description: string;
   status: ComplaintStatus;
+  created_at: string;
 };
 
 type PaginationMeta = {
@@ -226,6 +227,7 @@ export default function AdminComplaintsPage() {
                     <th>Category</th>
                     <th>Description</th>
                     <th>Status</th>
+                    <th>Date</th>
                     <th>Update</th>
                   </tr>
                 </thead>
@@ -248,6 +250,7 @@ export default function AdminComplaintsPage() {
                             {item.status}
                           </span>
                         </td>
+                        <td>{item.created_at.split('T')[0]}</td>
                         <td>
                           <div className={styles.actionCell}>
                             <select

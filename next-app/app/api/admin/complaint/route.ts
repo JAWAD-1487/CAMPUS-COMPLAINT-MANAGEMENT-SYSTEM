@@ -9,7 +9,7 @@ export async function GET(req: NextRequest) {
 
     if (code) {
       const complaint = await db("Complaint")
-        .select("comp-code", "catagory", "description", "status")
+        .select("comp-code", "catagory", "description", "status", "created_at")
         .where("comp-code", code)
         .first();
 
@@ -39,7 +39,7 @@ export async function GET(req: NextRequest) {
 
     const complaints = await baseQuery
       .clone()
-      .select("comp-code", "catagory", "description", "status")
+      .select("comp-code", "catagory", "description", "status", "created_at")
       .limit(PAGE_SIZE)
       .offset(offset);
 
