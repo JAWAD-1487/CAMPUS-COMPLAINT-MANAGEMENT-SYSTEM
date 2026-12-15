@@ -4,12 +4,17 @@ import { ADMIN_COOKIE_NAME, verifyAdminToken } from "@/utility/adminsession";
 export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
+  
+  const token = req.cookies.get(ADMIN_COOKIE_NAME)?.value;
+  const session = token ? verifyAdminToken(token) : null;
+  
+  if(pathname === "/admin/login" && session){
+    return NextResponse.redirect(new URL('/admin', req.url));
+  }
+
   if (pathname === "/admin/login" || pathname.startsWith("/admin/login/") || pathname === "/api/admin/login" || pathname.startsWith("/api/admin/login/")) {
     return NextResponse.next();
   }
-
-  const token = req.cookies.get(ADMIN_COOKIE_NAME)?.value;
-  const session = token ? verifyAdminToken(token) : null;
 
   if (session) {
     return NextResponse.next();
