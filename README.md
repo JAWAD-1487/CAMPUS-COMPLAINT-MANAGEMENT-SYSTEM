@@ -2,6 +2,11 @@
 
 A web application built for a campus administrator and students. Students can submit complaints and check their current status using a unique UUID, with required field validation on both the frontend and backend.
 
+## Technologies 
+- Next.js 
+- MYSQL
+- Knex.js
+
 ## Access & Authentication
 
 - **Student / Public Flow:** Students can submit complaints and track existing ones by UUID without needing a student account.
