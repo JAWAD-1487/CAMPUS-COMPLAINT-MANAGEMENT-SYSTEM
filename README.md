@@ -1,22 +1,53 @@
-# Campus Complaint Management System Documentation
+# Campus Complaint Management System
 
-Campus Complaint Management System is build for one Administration and Students where a student can submit complaint and view current status of complaint via uuid. The app check for required details on both frontend and backend. There is an /admin page when normal user try to go to addmin page they will be directly redirect to /admin-error page showing error 403 to login first. My app manualy add one admin in database (more details are blow). When an admin enter their username and password on /admin/login page and click enter on backend the app will check if they have entered correct details. If the details are correct a cookie will be send to thier browser which will make them login.
+A web application built for a campus administrator and students. Students can submit complaints and check their current status using a unique UUID, with required field validation on both the frontend and backend.
 
-## How to run the app?
-Before running the app you will make sure that there is nodejs installed on your computer then run these commands
+## Access & Authentication
 
-### First of all create .env file in next-app folder
+- **Student / Public Flow:** Students can submit complaints and track existing ones by UUID without needing a student account.
+- **Admin Protection (`/admin`):** Unauthenticated users visiting `/admin` are redirected to `/admin-error` (`403 Forbidden`), prompting them to log in first.
+- **Admin Login (`/admin/login`):** A default admin account is seeded into the database. Submitting a valid username and password on `/admin/login` sets an authentication cookie in the browser and logs the admin in.
 
+## How to Run the App
 
-```bash
-# first check if the node is installed on your system
-node -v
-npm -v
+### Prerequisites
 
-#Go to next-app
-cd next-app
+- **Node.js** and **npm** installed on your machine
+- **MySQL** running locally or on the cloud, with a database created named `complaints`
 
-#Installed third party libraries
-npm install
+### Setup & Commands
 
-```
+1. Navigate to the app folder and create your `.env` file from the example:
+
+   ```bash
+   cd next-app
+   cp .env.example .env
+   ```
+
+2. Open `.env` and fill in your MySQL database connection details (pointing to the `complaints` database).
+
+3. Verify Node.js and npm are installed:
+
+   ```bash
+   node -v
+   npm -v
+   ```
+
+4. Install dependencies, run database migrations and seeds, then build and start the production server (from `next-app`):
+
+   ```bash
+   npm install
+   npx knex migrate:latest
+   npx knex seed:run
+   npm run build
+   npm run start
+   ```
+
+5. Open `http://localhost:3000` in your browser.
+
+## App Pages
+
+- **`/`** — Home page (submit complaints and look up status by UUID)
+- **`/admin`** — Admin dashboard (protected)
+- **`/admin/login`** — Admin login page
+- **`/admin-error`** — Unauthorized access page (`403`)
