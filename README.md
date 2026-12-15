@@ -13,7 +13,7 @@ Before running the app you will make sure that there is nodejs installed on your
 node -v
 npm -v
 
-#Got to next-app
+#Go to next-app
 cd next-app
 
 #Installed third party libraries
